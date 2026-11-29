@@ -24,9 +24,18 @@ jobs:
       - name: Sync dependencies
         run: rye sync
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Sync dependencies
+        run: rye sync
+
       - name: Generate ANTLR parser
         run: >
-          rye run antlerinator -Dlanguage=Python3 -listener
+          rye run antlr4 -Dlanguage=Python3 -listener -Xexact-output-dir
           -o project/generated/grammar
           project/grammar/GraphQuery.g4
 
