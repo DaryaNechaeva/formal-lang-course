@@ -26,7 +26,7 @@ jobs:
 
       - name: Generate ANTLR parser
         run: >
-          rye run -- antlr4 -Dlanguage=Python3 -listener
+          rye run -- antlr4 -Dlanguage=Python3 -listener -Xexact-output-dir
           -o project/generated/grammar
           project/grammar/GraphQuery.g4
         env:
