@@ -27,7 +27,9 @@ build-backend = "hatchling.build"
 
 [tool.rye]
 managed = true
-dev-dependencies = []
+dev-dependencies = [
+    "antlr4-tools>=0.2.2",
+]
 universal = true      # Solve dependencies for all platforms
 virtual = true
 
